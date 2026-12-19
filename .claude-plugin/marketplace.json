@@ -1,0 +1,11 @@
+{
+  "name": "cue-applications",
+  "owner": { "name": "Cue Applications LLC", "url": "https://cueapplications.com" },
+  "plugins": [
+    {
+      "name": "cue-niche-marketing",
+      "source": "./",
+      "description": "20-question niche interview + $100M Leads-style lead plan for any small business."
+    }
+  ]
+}

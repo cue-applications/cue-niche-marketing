@@ -1,0 +1,25 @@
+name: release
+# Push a tag like v0.2.0 -> builds cue-niche-marketing.zip (for claude.ai upload) and attaches it to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check versions match the tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          test "$(cat VERSION)" = "$TAG"
+          grep -q "\"version\": \"$TAG\"" .claude-plugin/plugin.json
+      - name: Build skill zip
+        run: cd skills && zip -r ../cue-niche-marketing.zip cue-niche-marketing
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(awk "/^## ${GITHUB_REF_NAME#v} /{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" cue-niche-marketing.zip --title "$GITHUB_REF_NAME" --notes "$NOTES"
