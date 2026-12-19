@@ -86,6 +86,9 @@ CHANGELOG.md, VERSION           release history
 3. Commit, then tag and push: `git tag v0.2.0 && git push origin main --tags`.
 4. The release workflow builds `cue-niche-marketing.zip` and publishes the GitHub release.
 
+## License
+MIT - see [LICENSE](LICENSE). Copyright (c) 2026 Cue Applications LLC.
+
 ## Credits
 The lead-generation framework is a summary, in our own words, of ideas from Alex Hormozi's books
 *$100M Offers* and *$100M Leads*. Read them for the full method. This project is not affiliated with
