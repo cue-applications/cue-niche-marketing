@@ -16,7 +16,7 @@ jobs:
           test "$(cat VERSION)" = "$TAG"
           grep -q "\"version\": \"$TAG\"" .claude-plugin/plugin.json
       - name: Build skill zip
-        run: cd skills && zip -r ../cue-niche-marketing.zip cue-niche-marketing
+        run: cp LICENSE skills/cue-niche-marketing/LICENSE && cd skills && zip -r ../cue-niche-marketing.zip cue-niche-marketing
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
